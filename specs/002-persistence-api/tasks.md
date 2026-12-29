@@ -24,8 +24,9 @@
   - Hecho cuando: tests primero fallan y luego pasan: perfil ausente devuelve error; perfil vigente y oferta vigente generan evaluación; repetir recalcula y no persiste resultado.
   - Verificado el 2026-12-29: test rojo inicial (3 fallos por `job_hunter.services.evaluation` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 60 passed.
 
-- [ ] **T7. Configurar SQLAlchemy 2 y modelo SQLite temporal.** RF-01, RF-02, RF-03, RNF-04.
+- [x] **T7. Configurar SQLAlchemy 2 y modelo SQLite temporal.** RF-01, RF-02, RF-03, RNF-04.
   - Hecho cuando: test con SQLite en memoria/temp_path crea tablas, persiste y consulta entidades; una operación fallida revierte la transacción; ningún archivo de prueba se crea dentro del repositorio.
+  - Verificado el 2026-12-29: tras instalar las dependencias declaradas, test rojo inicial (módulo `job_hunter.infrastructure.sqlite` ausente), test verde posterior (1/1); suite completa `python -m pytest -q` → 61 passed.
 
 - [ ] **T8. Implementar repositorios SQLAlchemy de perfil y ofertas.** RF-01, RF-02, RF-03, RNF-04.
   - Hecho cuando: tests de infraestructura primero fallan y luego pasan para alta, consulta, actualización, eliminación y conservación de oferta; las ofertas se identifican sin modificar fuente/URL al editar.
