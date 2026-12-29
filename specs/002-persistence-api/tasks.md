@@ -28,8 +28,9 @@
   - Hecho cuando: test con SQLite en memoria/temp_path crea tablas, persiste y consulta entidades; una operación fallida revierte la transacción; ningún archivo de prueba se crea dentro del repositorio.
   - Verificado el 2026-12-29: tras instalar las dependencias declaradas, test rojo inicial (módulo `job_hunter.infrastructure.sqlite` ausente), test verde posterior (1/1); suite completa `python -m pytest -q` → 61 passed.
 
-- [ ] **T8. Implementar repositorios SQLAlchemy de perfil y ofertas.** RF-01, RF-02, RF-03, RNF-04.
+- [x] **T8. Implementar repositorios SQLAlchemy de perfil y ofertas.** RF-01, RF-02, RF-03, RNF-04.
   - Hecho cuando: tests de infraestructura primero fallan y luego pasan para alta, consulta, actualización, eliminación y conservación de oferta; las ofertas se identifican sin modificar fuente/URL al editar.
+  - Verificado el 2026-12-29: test rojo inicial (2 fallos por `sqlalchemy_repositories` ausente), test verde posterior (2/2); suite completa `python -m pytest -q` → 63 passed.
 
 - [ ] **T9. Implementar lectura segura de los JSON de Spec 001.** RF-07, RF-08.
   - Hecho cuando: tests con `tmp_path` cubren perfil/ofertas válidos, archivo ausente y JSON inválido; los archivos originales no se alteran y cualquier dato inválido se informa sin importación parcial.
