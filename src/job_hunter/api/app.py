@@ -18,6 +18,8 @@ from job_hunter.services.evaluation import (
     ProfileRequiredError,
 )
 
+LOCAL_BIND_HOST = "127.0.0.1"
+
 
 class ProfilePayload(BaseModel):
     country_of_residence: str
@@ -210,6 +212,6 @@ def create_app(database: str | Path) -> FastAPI:
             "warnings": list(result.warnings),
         }
 
-    app.state.host = "127.0.0.1"
+    app.state.host = LOCAL_BIND_HOST
     app.state.port = 8000
     return app

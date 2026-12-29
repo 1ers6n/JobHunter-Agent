@@ -52,8 +52,9 @@
   - Hecho cuando: tests invocan los comandos en `tmp_path` y pasan para perfil, alta/listado/consulta/edición/borrado y evaluación; los mismos datos producen los mismos resultados que API.
   - Verificado el 2026-12-29: test rojo inicial (2 fallos por `job_hunter.cli` ausente), test verde posterior (2/2); suite completa `python -m pytest -q` → 76 passed.
 
-- [ ] **T14. Configurar ubicación local fuera del repo y arranque 127.0.0.1.** RNF-01, RNF-02.
+- [x] **T14. Configurar ubicación local fuera del repo y arranque 127.0.0.1.** RNF-01, RNF-02.
   - Hecho cuando: test de configuración verifica `%LOCALAPPDATA%/JobHunterAgent` por defecto y rechaza rutas dentro del repositorio por defecto; el bind declarado es `127.0.0.1` y la suite puede usar ruta temporal en pruebas.
+  - Verificado el 2026-12-29: test rojo inicial (4 fallos por configuración/bind ausentes), test verde posterior (4/4); suite completa `python -m pytest -q` → 80 passed.
 
 - [ ] **T15. Ejecutar validación final de la Spec 002.** RF-01..RF-10, RNF-01..RNF-04.
   - Hecho cuando: pytest pasa sin red ni credenciales, la suite cubre migración y consistencia API/CLI, SQLite temporal funciona fuera del repo en pruebas, cobertura cumple objetivos o las excepciones están documentadas, y `ruff`/`mypy` pasan si quedaron configurados en T1.
