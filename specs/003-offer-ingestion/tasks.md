@@ -4,8 +4,9 @@
   - Hecho cuando: test unitario falla por tipos/funciones ausentes y pasa después; `ParsedOffer`, `PreviewResult` y advertencias desconocidas son inmutables y no importan frameworks ni disco.
   - Verificado el 2026-12-30: test rojo inicial (módulo `domain.ingestion` ausente), test verde posterior (1/1); suite completa `python -m pytest -q` → 85 passed.
 
-- [ ] **T2. Implementar normalización básica de texto.** RNF-01, RNF-02, RNF-05.
+- [x] **T2. Implementar normalización básica de texto.** RNF-01, RNF-02, RNF-05.
   - Hecho cuando: test primero falla y luego pasa para espacios, saltos de línea, caracteres CEFR y sanitización mínima sin ejecutar ni interpretar contenido externo; el mismo texto produce el mismo resultado.
+  - Verificado el 2026-12-30: test rojo inicial (4 fallos por `normalize_offer_text` ausente), test verde posterior (4/4); suite completa `python -m pytest -q` → 89 passed.
 
 - [ ] **T3. Extraer título y empresa de forma explícita.** RF-03.
   - Hecho cuando: test primero falla y luego pasa para títulos/empresas explícitos y casos ambiguos; datos no demostrables quedan `None`, nunca inferidos.
