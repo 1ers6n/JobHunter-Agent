@@ -36,8 +36,9 @@
   - Hecho cuando: tests con `tmp_path` cubren perfil/ofertas válidos, archivo ausente y JSON inválido; los archivos originales no se alteran y cualquier dato inválido se informa sin importación parcial.
   - Verificado el 2026-12-29: test rojo inicial (3 fallos por `legacy_json` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 66 passed.
 
-- [ ] **T10. Implementar migración automática y idempotente a SQLite.** RF-07, RF-08, RF-09.
+- [x] **T10. Implementar migración automática y idempotente a SQLite.** RF-07, RF-08, RF-09.
   - Hecho cuando: test primero falla y luego pasa para primera importación, reinicio posterior, migración interrumpida y JSON inválido; los archivos fuente permanecen intactos y no se crean duplicados ni estado parcial.
+  - Verificado el 2026-12-29: test rojo inicial (3 fallos por `legacy_migration` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 69 passed.
 
 - [ ] **T11. Exponer perfil y ofertas en API local.** RF-01, RF-02, RF-06, RNF-02.
   - Hecho cuando: tests `TestClient` pasan para perfil y CRUD; el arranque está limitado por configuración a `127.0.0.1`; se validan entrada Pydantic y errores predecibles sin abrir un puerto real.
