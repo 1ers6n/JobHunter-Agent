@@ -48,8 +48,9 @@
   - Hecho cuando: test HTTP primero falla y luego pasa para evaluación sin perfil, evaluación compatible/descartada y nueva evaluación tras cambiar perfil; ninguna tabla/registro recibe el resultado.
   - Verificado el 2026-12-29: test rojo inicial (3 fallos por endpoint `/evaluate` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 74 passed.
 
-- [ ] **T13. Extender la CLI con perfil y CRUD equivalente a API.** RF-01, RF-02, RF-06.
+- [x] **T13. Extender la CLI con perfil y CRUD equivalente a API.** RF-01, RF-02, RF-06.
   - Hecho cuando: tests invocan los comandos en `tmp_path` y pasan para perfil, alta/listado/consulta/edición/borrado y evaluación; los mismos datos producen los mismos resultados que API.
+  - Verificado el 2026-12-29: test rojo inicial (2 fallos por `job_hunter.cli` ausente), test verde posterior (2/2); suite completa `python -m pytest -q` → 76 passed.
 
 - [ ] **T14. Configurar ubicación local fuera del repo y arranque 127.0.0.1.** RNF-01, RNF-02.
   - Hecho cuando: test de configuración verifica `%LOCALAPPDATA%/JobHunterAgent` por defecto y rechaza rutas dentro del repositorio por defecto; el bind declarado es `127.0.0.1` y la suite puede usar ruta temporal en pruebas.
