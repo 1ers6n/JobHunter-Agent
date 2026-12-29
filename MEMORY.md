@@ -27,7 +27,7 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - **Specs:** `specs/001-perfil-evaluacion-manual/spec.md` aprobada el 2026-12-29 y actualizada a estado `implementada`; incluye mapeo RF → test y observaciones de validación.
 - **Código:** `evaluator.py` y `cli.py` implementados; suite de Spec 001 con 42 tests en verde; `desglosar_puntuacion` devuelve `reasons` y `gaps`; RF-07 a RF-11 cerradas. Campos opcionales ausentes permanecen en `None` o lista vacía, y `educacion_obligatoria` solo es `true` con flag explícito.
 - **Spec activa:** Spec 002 aprobada el 2026-12-29 (`specs/002-persistence-api/spec.md`). Decisiones: API + CLI, CRUD de ofertas en ambas interfaces, migración automática de datos anteriores y evaluación recalculada sin historial.
-- **Fase actual:** T1, T2, T3 y T4 completadas; T5 aún pendiente. T4 añadió el caso de uso de perfil sobre repositorio falso; el borrado conserva las ofertas por diseño y la suite completa está en verde.
+- **Fase actual:** T1, T2, T3, T4 y T5 completadas; T6 aún pendiente. T5 añadió CRUD/listado de ofertas sobre repositorio falso y preservó fuente, URL e identificador al editar.
 
 ## Decisiones aprobadas (2026-12-28)
 
@@ -105,4 +105,4 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - 2026-12-29 — Cambio T9 (RF-04): añadido `desglosar_puntuacion` con `reasons` (puntos por bloque) y `gaps` (carencias); `offer evaluate` los muestra; 27 tests en verde con `python -m pytest`.
 - 2026-12-29 — Revalidación final T7/T8 y cierre de Spec 001: 27/27 tests en verde con `python -m pytest`; CLI real como subproceso 13/13 PASS (imports, rutas, UTF-8/acentos, códigos de salida, re-evaluación y desglose RF-04).
 - 2026-12-29 — Cierre T10/T11 de Spec 001: RF-07 a RF-11 implementadas; defaults opcionales verificados como `None`/listas vacías (incluido `educacion_obligatoria=None` sin flag); una advertencia de calidad sin duplicados; 42 tests pasan y subproceso real comprueba UTF-8, oferta remota y oferta insuficiente.
-- 2026-12-29 — Spec 002 aprobada en borrador funcional: API y CLI coexistentes, CRUD de ofertas en ambas, migración automática e idempotente de datos JSON y evaluación recalculada sin historial. Plan y tareas aprobados; T1 (`44 passed`), T2 (`47 passed`), T3 (`51 passed`) y T4 (`54 passed`) completadas con flujo TDD.
+- 2026-12-29 — Spec 002 aprobada en borrador funcional: API y CLI coexistentes, CRUD de ofertas en ambas, migración automática e idempotente de datos JSON y evaluación recalculada sin historial. Plan y tareas aprobados; T1 (`44 passed`), T2 (`47 passed`), T3 (`51 passed`), T4 (`54 passed`) y T5 (`57 passed`) completadas con flujo TDD.
