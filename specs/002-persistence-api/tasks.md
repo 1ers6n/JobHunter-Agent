@@ -32,8 +32,9 @@
   - Hecho cuando: tests de infraestructura primero fallan y luego pasan para alta, consulta, actualización, eliminación y conservación de oferta; las ofertas se identifican sin modificar fuente/URL al editar.
   - Verificado el 2026-12-29: test rojo inicial (2 fallos por `sqlalchemy_repositories` ausente), test verde posterior (2/2); suite completa `python -m pytest -q` → 63 passed.
 
-- [ ] **T9. Implementar lectura segura de los JSON de Spec 001.** RF-07, RF-08.
+- [x] **T9. Implementar lectura segura de los JSON de Spec 001.** RF-07, RF-08.
   - Hecho cuando: tests con `tmp_path` cubren perfil/ofertas válidos, archivo ausente y JSON inválido; los archivos originales no se alteran y cualquier dato inválido se informa sin importación parcial.
+  - Verificado el 2026-12-29: test rojo inicial (3 fallos por `legacy_json` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 66 passed.
 
 - [ ] **T10. Implementar migración automática y idempotente a SQLite.** RF-07, RF-08, RF-09.
   - Hecho cuando: test primero falla y luego pasa para primera importación, reinicio posterior, migración interrumpida y JSON inválido; los archivos fuente permanecen intactos y no se crean duplicados ni estado parcial.
