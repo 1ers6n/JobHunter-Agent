@@ -40,8 +40,9 @@
   - Hecho cuando: test primero falla y luego pasa para primera importación, reinicio posterior, migración interrumpida y JSON inválido; los archivos fuente permanecen intactos y no se crean duplicados ni estado parcial.
   - Verificado el 2026-12-29: test rojo inicial (3 fallos por `legacy_migration` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 69 passed.
 
-- [ ] **T11. Exponer perfil y ofertas en API local.** RF-01, RF-02, RF-06, RNF-02.
+- [x] **T11. Exponer perfil y ofertas en API local.** RF-01, RF-02, RF-06, RNF-02.
   - Hecho cuando: tests `TestClient` pasan para perfil y CRUD; el arranque está limitado por configuración a `127.0.0.1`; se validan entrada Pydantic y errores predecibles sin abrir un puerto real.
+  - Verificado el 2026-12-29: test rojo inicial (2 fallos por `job_hunter.api` ausente), test verde posterior (2/2); suite completa `python -m pytest -q` → 71 passed; permanece una advertencia de Starlette/FastAPI sobre `TestClient`.
 
 - [ ] **T12. Exponer evaluación en API y aplicar reglas vigentes.** RF-04, RF-05, RF-06, RF-10.
   - Hecho cuando: test HTTP primero falla y luego pasa para evaluación sin perfil, evaluación compatible/descartada y nueva evaluación tras cambiar perfil; ninguna tabla/registro recibe el resultado.
