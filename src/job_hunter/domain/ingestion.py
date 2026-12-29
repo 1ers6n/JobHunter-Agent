@@ -71,3 +71,46 @@ def extract_title_and_company(raw_text: str) -> tuple[str | None, str | None]:
         company = None
 
     return title, company
+
+
+_COUNTRY_NAMES = {
+    "spain": "ES",
+    "españa": "ES",
+    "colombia": "CO",
+    "united states": "US",
+    "usa": "US",
+}
+
+
+def extract_modality_and_country(raw_text: str) -> tuple[str | None, str | None]:
+    text = normalize_offer_text(raw_text)
+
+    modality_match = re.search(
+        r"(?im)^\s*(?:work\s*(?:mode|modality)|modality|modalidad)\s*:\s*(.+?)\s*$",
+        text,
+    )
+    modality = None
+    if modality_match:
+        value = modality_match.group(1).strip().lower()
+        if re.search(r"\b(remote|remoto|fully remote)\b", value):
+            modality = "remote"
+        elif re.search(r"\b(hybrid|híbrido|hibrido)\b", value):
+            modality = "hybrid"
+        elif re.search(r"\b(onsite|on-site|presencial)\b", value):
+            modality = "onsite"
+
+    location_match = re.search(
+        r"(?im)^\s*(?:location|hiring country|country|país|ubicación)\s*:\s*(.+?)\s*$",
+        text,
+    )
+    country = None
+    if location_match:
+        value = location_match.group(1).strip()
+
+        code_match = re.search(r"(?<![A-Za-z])([A-Z]{2})(?![A-Za-z])", value)
+        if code_match:
+            country = code_match.group(1)
+        else:
+            country = _COUNTRY_NAMES.get(value.lower())
+
+    return modality, country

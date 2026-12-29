@@ -12,8 +12,9 @@
   - Hecho cuando: test primero falla y luego pasa para títulos/empresas explícitos y casos ambiguos; datos no demostrables quedan `None`, nunca inferidos.
   - Verificado el 2026-12-30: test rojo inicial (3 fallos por `extract_title_and_company` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 92 passed.
 
-- [ ] **T4. Extraer modalidad y país.** RF-04, RF-05.
+- [x] **T4. Extraer modalidad y país.** RF-04, RF-05.
   - Hecho cuando: test falla primero y luego pasa para remote/remoto, híbrido, presencial y país/código explícito; modalidades/países ausentes quedan desconocidos sin inferencia.
+  - Verificado el 2026-12-30: test rojo inicial (4 fallos por `extract_modality_and_country` ausente), test verde posterior (4/4); suite completa `python -m pytest -q` → 96 passed.
 
 - [ ] **T5. Extraer salario y moneda.** RF-06.
   - Hecho cuando: test falla primero y luego pasa para rangos completos, mínimos/máximos parciales y moneda explícita; monto sin moneda o moneda sin monto queda desconocido y no hay conversión.
