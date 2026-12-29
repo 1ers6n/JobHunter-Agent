@@ -12,8 +12,9 @@
   - Hecho cuando: test primero falla y luego pasa con oferta/perfil de entrada puramente inmutables; devuelve el mismo resultado de Spec 001 y no crea ni devuelve historial; no importa frameworks.
   - Verificado el 2026-12-29: test rojo inicial (4 fallos por `job_hunter.domain.evaluation` ausente), test verde posterior (4/4); suite completa `python -m pytest -q` → 51 passed.
 
-- [ ] **T4. Implementar casos de uso de perfil con repositorio falso.** RF-01.
+- [x] **T4. Implementar casos de uso de perfil con repositorio falso.** RF-01.
   - Hecho cuando: tests primero en rojo cubren crear/actualizar, consultar, eliminar y perfil ausente; el borrado de perfil conserva ofertas mediante el modelo de dependencias.
+  - Verificado el 2026-12-29: test rojo inicial (3 fallos por `job_hunter.services` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 54 passed.
 
 - [ ] **T5. Implementar casos de uso CRUD/listado de ofertas con repositorio falso.** RF-02, RF-03.
   - Hecho cuando: tests fallan primero y pasan para crear, listar, consultar, editar y borrar; edición conserva fuente y URL original; oferta inexistente devuelve el error esperado.
