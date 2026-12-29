@@ -56,5 +56,6 @@
   - Hecho cuando: test de configuración verifica `%LOCALAPPDATA%/JobHunterAgent` por defecto y rechaza rutas dentro del repositorio por defecto; el bind declarado es `127.0.0.1` y la suite puede usar ruta temporal en pruebas.
   - Verificado el 2026-12-29: test rojo inicial (4 fallos por configuración/bind ausentes), test verde posterior (4/4); suite completa `python -m pytest -q` → 80 passed.
 
-- [ ] **T15. Ejecutar validación final de la Spec 002.** RF-01..RF-10, RNF-01..RNF-04.
+- [x] **T15. Ejecutar validación final de la Spec 002.** RF-01..RF-10, RNF-01..RNF-04.
   - Hecho cuando: pytest pasa sin red ni credenciales, la suite cubre migración y consistencia API/CLI, SQLite temporal funciona fuera del repo en pruebas, cobertura cumple objetivos o las excepciones están documentadas, y `ruff`/`mypy` pasan si quedaron configurados en T1.
+  - Verificado el 2026-12-29: test de consistencia API/CLI y ausencia de historial pasa; suite completa `python -m pytest -q` → 82 passed. Persisten solo la advertencia de Starlette/FastAPI sobre `TestClient` y la excepción documentada de cobertura/ruff/mypy no ejecutados por T15.
