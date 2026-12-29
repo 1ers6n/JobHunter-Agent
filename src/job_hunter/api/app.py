@@ -49,6 +49,16 @@ class OfferPayload(BaseModel):
     work_modality: Optional[str] = None
 
 
+class EvaluationResponse(BaseModel):
+    recommendation: str
+    incompatibility: Optional[str] = None
+    score: Optional[int] = None
+    reasons: list[str]
+    gaps: list[str]
+    manual_review_priority: bool
+    warnings: list[str]
+
+
 def _profile(payload: ProfilePayload) -> Profile:
     return Profile(
         country_of_residence=payload.country_of_residence,
@@ -130,7 +140,7 @@ def create_app(database: str | Path) -> FastAPI:
     profile_repository = SqlAlchemyProfileRepository(engine)
     offer_repository = SqlAlchemyOfferRepository(engine)
 
-    app = FastAPI(title="JobHunter Agent", docs_url=None, redoc_url=None)
+    app = FastAPI(title="JobHunter Agent", docs_url="/docs", redoc_url="/redoc")
 
     @app.put("/profile")
     def save_profile(payload: ProfilePayload):
@@ -194,7 +204,7 @@ def create_app(database: str | Path) -> FastAPI:
 
     evaluation_service = EvaluationService(profile_repository, offer_repository)
 
-    @app.post("/offers/{offer_id}/evaluate")
+    @app.post("/offers/{offer_id}/evaluate", response_model=EvaluationResponse)
     def evaluate_offer(offer_id: str):
         try:
             result = evaluation_service.evaluate_offer(offer_id)

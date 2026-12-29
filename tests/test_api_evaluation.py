@@ -88,3 +88,30 @@ def test_evaluation_discards_insufficient_offer(tmp_path):
     assert response.status_code == 200
     assert response.json()["recommendation"] == "descartada"
     assert response.json()["score"] is None
+
+
+def test_evaluation_openapi_declares_200_response_properties(tmp_path):
+    from job_hunter.api.app import create_app
+
+    app = create_app(database=tmp_path / "api-eval-openapi.sqlite3")
+
+    openapi = app.openapi()
+    operation = openapi["paths"]["/offers/{offer_id}/evaluate"]["post"]
+    response = operation["responses"]["200"]
+    schema = response["content"]["application/json"]["schema"]
+
+    if "$ref" in schema:
+        schema_name = schema["$ref"].rsplit("/", 1)[-1]
+        properties = openapi["components"]["schemas"][schema_name]["properties"]
+    else:
+        properties = schema["properties"]
+
+    assert set(properties) == {
+        "recommendation",
+        "incompatibility",
+        "score",
+        "reasons",
+        "gaps",
+        "manual_review_priority",
+        "warnings",
+    }

@@ -73,6 +73,18 @@ def test_api_profile_and_offer_crud(tmp_path):
         assert client.get("/profile").status_code == 404
 
 
+def test_swagger_docs_available(tmp_path):
+    from job_hunter.api.app import create_app
+
+    app = create_app(database=tmp_path / "api-docs.sqlite3")
+
+    with TestClient(app) as client:
+        response = client.get("/docs")
+
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+
+
 def test_api_rejects_invalid_offer(tmp_path):
     from job_hunter.api.app import create_app
 
