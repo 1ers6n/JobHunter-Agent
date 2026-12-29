@@ -1,0 +1,106 @@
+# MEMORY.md — JobHunter Agent
+
+Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. Se actualiza al terminar cada fase SDD.
+
+## Identidad
+
+- **Proyecto:** JobHunter Agent.
+- **Objetivo:** agente inteligente que ayude a buscar, evaluar, organizar y gestionar oportunidades de empleo remoto para perfiles junior de desarrollo de software.
+- **Alcance:** proyecto independiente centrado exclusivamente en JobHunter Agent.
+- **Idioma:** documentación, specs y textos de interfaz en español; código, identificadores y commits en inglés.
+- **Fecha de inicio:** 2026-12-28.
+
+## Perfil inicial del candidato
+
+- Estudiante de último año de Ingeniería Electrónica.
+- Python y POO; Django y Django REST Framework.
+- React básico; HTML, CSS y JavaScript básicos.
+- Git y GitHub.
+- Español; inglés B1.
+- Sin experiencia comercial como desarrollador.
+- Mercado objetivo: ofertas remotas contratables desde España o Colombia.
+
+## Fase SDD actual
+
+- **Fase:** Spec 001 implementada y validada (T1–T11 completadas; 42 tests en verde con `python -m pytest`; `uv` no está instalado; CLI real verificada como subproceso con UTF-8).
+- **Constitución:** `docs/constitution.md` aprobada con 8 principios.
+- **Specs:** `specs/001-perfil-evaluacion-manual/spec.md` aprobada el 2026-12-29 y actualizada a estado `implementada`; incluye mapeo RF → test y observaciones de validación.
+- **Código:** `evaluator.py` y `cli.py` implementados; suite de Spec 001 con 42 tests en verde; `desglosar_puntuacion` devuelve `reasons` y `gaps`; RF-07 a RF-11 cerradas. Campos opcionales ausentes permanecen en `None` o lista vacía, y `educacion_obligatoria` solo es `true` con flag explícito.
+- **Siguiente paso:** iniciar entrevista SDD para `002-persistence-api`; redactar `spec.md` borrador solo tras resolver ambigüedades. No planificar ni implementar hasta aprobación explícita de la spec.
+
+## Decisiones aprobadas (2026-12-28)
+
+### Constitución
+
+- Honestidad estricta; trazabilidad total; transparencia en incompatibilidades; lógica pura y testeable; privacidad y control del usuario; legalidad en fuentes externas; simplicidad modular; disciplina SDD incremental.
+
+### Arquitectura
+
+- Local-first, monousuario, monolito modular; dominio Python puro desacoplado de FastAPI, SQLite y React.
+- Python 3.13, FastAPI, Pydantic v2, SQLite + SQLAlchemy 2 + Alembic, `uv` y `pyproject.toml`.
+- API-first con CLI mínima en el MVP; React + Vite después, solo si una spec de interfaz lo justifica.
+- Sin Redis, Celery, Docker ni microservicios en el MVP.
+- Lógica determinista y explicable primero; LLM opcional, intercambiable por proveedor y desactivado por defecto.
+
+### Fuentes
+
+- Solo APIs autorizadas, feeds, páginas públicas permitidas o importación manual; LinkedIn no se automatiza.
+- MVP: captura manual + 2-3 conectores API/RSS a validar en un spike (Remotive, Remote OK, We Work Remotely, Himalayas, Arbeitnow, Jobicy, Greenhouse/Lever/Ashby).
+- Deduplicación por fuente + ID externo, URL canónica y hash, y por título/empresa normalizados; caducidad a los 30 días o tras ausencias consecutivas.
+- Cada conector documenta términos de uso, límite de tasa y User-Agent.
+
+### Privacidad y almacenamiento
+
+- Datos fuera del repositorio y fuera de OneDrive; por defecto `%LOCALAPPDATA%\JobHunterAgent` (configurable).
+- Cifrado en reposo mediante el sistema operativo en el MVP.
+- Exportación total en JSON y borrado total; retención de ofertas 90 días salvo guardadas o aplicadas; logs sin PII.
+- Sin telemetría ni envío de datos personales a terceros sin consentimiento explícito.
+
+### Integraciones y automatización
+
+- Sin LLM, correo, calendario, GitHub, notificaciones ni OAuth en el MVP.
+- CV y cartas: parseo local y borradores exportables; envía el usuario.
+- Nivel asistente con humano en el bucle; prohibido auto-postular, mensajes automáticos y login automatizado.
+- Captura manual en el MVP; scheduler local más adelante.
+- Evaluación por reglas explicables; el usuario puede sobrescribirla.
+- Estados: `new → reviewed → shortlisted → discarded / drafting → ready_to_apply → applied → interview → offer / rejected / closed`. Solo el usuario confirma `applied`.
+- Pipeline determinista; IA opcional después.
+
+### Seguridad
+
+- Secretos en `.env` local + keyring del SO; nunca en repositorio, SQLite, logs, frontend ni `MEMORY.md`.
+- Escucha solo en `127.0.0.1` con CORS local; autenticación + HTTPS si se despliega.
+- Sin contraseñas de portales; solo claves API oficiales con privilegio mínimo.
+- Pydantic, sanitización HTML, protección SSRF, límites de subida y defensa frente a prompt injection.
+- Lockfile, `pip-audit`/Dependabot, `ruff`, `mypy` y pre-commit.
+
+### Pruebas y validación
+
+- `pytest` + `pytest-asyncio` + `httpx`/`TestClient`; sin red; reloj inyectado; SQLite temporal.
+- Cobertura meta: ≥90 % dominio, ≥80 % global.
+- Conectores con fixtures; pruebas en vivo con marker `integration` fuera de CI.
+- Frontend si existe: Vitest + React Testing Library + Playwright; Chrome DevTools opcional.
+- `ruff` + `mypy` + pre-commit + GitHub Actions (lint, tipos, tests).
+- Trazabilidad RF → test o verificación manual documentada.
+- Set dorado de ofertas; LLM simulado en tests; evaluaciones reales opt-in.
+
+### Adaptación SDD
+
+- Skill `sdd` corregida (frontmatter YAML) y adaptada a Python/`pytest`.
+- Comandos `sdd-constitution` (8 principios), `sdd-plan`, `sdd-implement` y `sdd-validate` actualizados.
+- Skills y referencias heredadas que no aplican al dominio de JobHunter Agent retiradas.
+
+## Herramientas y pendientes
+
+- Entorno verificado: Python 3.13.7 y Git instalados; `uv` no está instalado; repositorio inicializado con commit `d34ed63`.
+- Pendiente: preparar `uv`/`pyproject.toml` según el plan aprobado de la Spec 002 y validar en spike las fuentes concretas.
+- No hay secretos en esta memoria.
+
+## Historial de fases
+
+- 2026-12-28 — Verificación inicial: SDD presente pero no operativa (frontmatter inválido, referencias a Node, documentos base ausentes).
+- 2026-12-28 — Constitución: decisiones iniciales aprobadas; constitución de 8 principios aprobada y guardada; documentación base creada; SDD adaptada a Python.
+- 2026-12-29 — Spec 001 cerrada: T1–T8 completadas; evaluador determinista, CLI mínima y 23 tests en verde con `python -m pytest`; validación RF documentada en `spec.md` (observaciones: extracción por regex no implementada, desglose de motivos/carencias pendiente y cobertura numérica sin medir).
+- 2026-12-29 — Cambio T9 (RF-04): añadido `desglosar_puntuacion` con `reasons` (puntos por bloque) y `gaps` (carencias); `offer evaluate` los muestra; 27 tests en verde con `python -m pytest`.
+- 2026-12-29 — Revalidación final T7/T8 y cierre de Spec 001: 27/27 tests en verde con `python -m pytest`; CLI real como subproceso 13/13 PASS (imports, rutas, UTF-8/acentos, códigos de salida, re-evaluación y desglose RF-04).
+- 2026-12-29 — Cierre T10/T11 de Spec 001: RF-07 a RF-11 implementadas; defaults opcionales verificados como `None`/listas vacías (incluido `educacion_obligatoria=None` sin flag); una advertencia de calidad sin duplicados; 42 tests pasan y subproceso real comprueba UTF-8, oferta remota y oferta insuficiente. Se inicia entrevista SDD para Spec 002; aún no hay spec aprobada ni código.
