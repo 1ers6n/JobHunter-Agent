@@ -20,8 +20,9 @@
   - Hecho cuando: tests fallan primero y pasan para crear, listar, consultar, editar y borrar; edición conserva fuente y URL original; oferta inexistente devuelve el error esperado.
   - Verificado el 2026-12-29: test rojo inicial (3 fallos por `job_hunter.services.offer` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 57 passed.
 
-- [ ] **T6. Implementar caso de uso de evaluación vigente.** RF-04, RF-05, RF-10.
+- [x] **T6. Implementar caso de uso de evaluación vigente.** RF-04, RF-05, RF-10.
   - Hecho cuando: tests primero fallan y luego pasan: perfil ausente devuelve error; perfil vigente y oferta vigente generan evaluación; repetir recalcula y no persiste resultado.
+  - Verificado el 2026-12-29: test rojo inicial (3 fallos por `job_hunter.services.evaluation` ausente), test verde posterior (3/3); suite completa `python -m pytest -q` → 60 passed.
 
 - [ ] **T7. Configurar SQLAlchemy 2 y modelo SQLite temporal.** RF-01, RF-02, RF-03, RNF-04.
   - Hecho cuando: test con SQLite en memoria/temp_path crea tablas, persiste y consulta entidades; una operación fallida revierte la transacción; ningún archivo de prueba se crea dentro del repositorio.
