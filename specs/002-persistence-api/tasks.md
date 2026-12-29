@@ -1,7 +1,8 @@
 # Tareas — Spec 002 Persistencia y gestión local de perfiles y ofertas
 
-- [ ] **T1. Preparar estructura Python y dependencias mínimas.** RNF-03.
+- [x] **T1. Preparar estructura Python y dependencias mínimas.** RNF-03.
   - Hecho cuando: existe `pyproject.toml` con Python 3.13, pytest, FastAPI, Pydantic, SQLAlchemy 2 y configuración básica; el paquete vacío puede instalarse sin iniciar servicios ni tocar datos reales.
+  - Verificado el 2026-12-29: test rojo inicial (2 fallos por `pyproject.toml`/paquete ausentes), test verde posterior (2/2); suite completa `python -m pytest -q` → 44 passed.
 
 - [ ] **T2. Crear contratos puros de perfil, oferta y repositorios.** RF-01, RF-02, RF-03.
   - Hecho cuando: test unitario falla por clases/protocolos ausentes y pasa después; dominio no importa FastAPI, SQLAlchemy, Pydantic, HTTP, variables de entorno ni disco.

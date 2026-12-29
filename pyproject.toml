@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "job-hunter-agent"
+version = "0.2.0"
+description = "JobHunter Agent local-first"
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi",
+  "pydantic",
+  "sqlalchemy",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest",
+  "pytest-asyncio",
+  "httpx",
+]
+dev = [
+  "ruff",
+  "mypy",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "specs"]
+python_files = ["test_*.py"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_hunter"]
