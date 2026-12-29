@@ -17,7 +17,7 @@ dependencies = [
 test = [
   "pytest",
   "pytest-asyncio",
-  "httpx",
+  "httpx<1",
 ]
 dev = [
   "ruff",
