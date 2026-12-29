@@ -12,6 +12,11 @@ from job_hunter.infrastructure.sqlalchemy_repositories import (
     SqlAlchemyOfferRepository,
     SqlAlchemyProfileRepository,
 )
+from job_hunter.services.evaluation import (
+    EvaluationService,
+    OfferRequiredError,
+    ProfileRequiredError,
+)
 
 
 class ProfilePayload(BaseModel):
@@ -184,6 +189,26 @@ def create_app(database: str | Path) -> FastAPI:
         if offer is None:
             raise HTTPException(status_code=404, detail="Oferta no encontrada")
         offer_repository.delete(offer_id)
+
+    evaluation_service = EvaluationService(profile_repository, offer_repository)
+
+    @app.post("/offers/{offer_id}/evaluate")
+    def evaluate_offer(offer_id: str):
+        try:
+            result = evaluation_service.evaluate_offer(offer_id)
+        except ProfileRequiredError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except OfferRequiredError as exc:
+            raise HTTPException(status_code=404, detail="Oferta no encontrada") from exc
+        return {
+            "recommendation": result.recommendation,
+            "incompatibility": result.incompatibility,
+            "score": result.score,
+            "reasons": list(result.reasons),
+            "gaps": list(result.gaps),
+            "manual_review_priority": result.manual_review_priority,
+            "warnings": list(result.warnings),
+        }
 
     app.state.host = "127.0.0.1"
     app.state.port = 8000
