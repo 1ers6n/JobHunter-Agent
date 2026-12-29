@@ -27,7 +27,7 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - **Specs:** `specs/001-perfil-evaluacion-manual/spec.md` aprobada el 2026-12-29 y actualizada a estado `implementada`; incluye mapeo RF → test y observaciones de validación.
 - **Código:** `evaluator.py` y `cli.py` implementados; suite de Spec 001 con 42 tests en verde; `desglosar_puntuacion` devuelve `reasons` y `gaps`; RF-07 a RF-11 cerradas. Campos opcionales ausentes permanecen en `None` o lista vacía, y `educacion_obligatoria` solo es `true` con flag explícito.
 - **Spec activa:** Spec 002 aprobada el 2026-12-29 (`specs/002-persistence-api/spec.md`). Decisiones: API + CLI, CRUD de ofertas en ambas interfaces, migración automática de datos anteriores y evaluación recalculada sin historial.
-- **Fase actual:** Spec 003 aprobada el 2026-12-30. T1 y T2 completadas; T3 pendiente. T2 normalizó texto plano y rechazó HTML activo sin interpretar prompt injection.
+- **Fase actual:** Spec 003 aprobada el 2026-12-30. T1, T2 y T3 completadas; T4 pendiente. T3 extrajo título y empresa solo desde etiquetas explícitas y dejó desconocidos los datos no demostrados.
 
 ## Decisiones aprobadas (2026-12-28)
 
@@ -107,4 +107,5 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - 2026-12-29 — Cierre T10/T11 de Spec 001: RF-07 a RF-11 implementadas; defaults opcionales verificados como `None`/listas vacías (incluido `educacion_obligatoria=None` sin flag); una advertencia de calidad sin duplicados; 42 tests pasan y subproceso real comprueba UTF-8, oferta remota y oferta insuficiente.
 - 2026-12-29 — Spec 002 aprobada en borrador funcional: API y CLI coexistentes, CRUD de ofertas en ambas, migración automática e idempotente de datos JSON y evaluación recalculada sin historial. Plan y tareas aprobados; T1 a T15 completadas con flujo TDD; cierre final `82 passed`.
 - 2026-12-30 — Spec 003 iniciada: T1 completada con contratos puros inmutables de parsing (`ParsedOffer`, `PreviewResult`); suite final `85 passed`.
-- 2026-12-30 — T2 completada: normalización determinista de texto, rechazo de HTML activo y tratamiento de prompt injection como datos; suite final `89 passed`. T3 pendiente.
+- 2026-12-30 — T2 completada: normalización determinista de texto, rechazo de HTML activo y tratamiento de prompt injection como datos; suite final `89 passed`.
+- 2026-12-30 — T3 completada: extracción explícita de título y empresa por etiquetas reconocidas, sin inferencias; suite final `92 passed`. T4 pendiente.

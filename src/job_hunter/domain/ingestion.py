@@ -48,3 +48,26 @@ def normalize_offer_text(raw_text: str) -> str:
         raise ValueError("El texto de la oferta no puede estar vacío")
 
     return "\n".join(normalized_lines)
+
+
+def extract_title_and_company(raw_text: str) -> tuple[str | None, str | None]:
+    text = normalize_offer_text(raw_text)
+
+    title_match = re.search(
+        r"(?im)^\s*(?:job\s*title|position|role|puesto)\s*:\s*(.+?)\s*$",
+        text,
+    )
+    company_match = re.search(
+        r"(?im)^\s*(?:company|employer|empresa)\s*:\s*(.+?)\s*$",
+        text,
+    )
+
+    title = title_match.group(1).strip() if title_match else None
+    company = company_match.group(1).strip() if company_match else None
+
+    if title == "":
+        title = None
+    if company == "":
+        company = None
+
+    return title, company
