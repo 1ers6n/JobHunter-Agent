@@ -22,11 +22,12 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 
 ## Fase SDD actual
 
-- **Fase:** Spec 001 implementada y validada (T1–T11 completadas; 42 tests en verde con `python -m pytest`; `uv` no está instalado; CLI real verificada como subproceso con UTF-8).
+- **Spec 001:** implementada y validada (T1–T11 completadas; 42 tests en verde con `python -m pytest`; `uv` no está instalado; CLI real verificada como subproceso con UTF-8).
 - **Constitución:** `docs/constitution.md` aprobada con 8 principios.
 - **Specs:** `specs/001-perfil-evaluacion-manual/spec.md` aprobada el 2026-12-29 y actualizada a estado `implementada`; incluye mapeo RF → test y observaciones de validación.
 - **Código:** `evaluator.py` y `cli.py` implementados; suite de Spec 001 con 42 tests en verde; `desglosar_puntuacion` devuelve `reasons` y `gaps`; RF-07 a RF-11 cerradas. Campos opcionales ausentes permanecen en `None` o lista vacía, y `educacion_obligatoria` solo es `true` con flag explícito.
-- **Siguiente paso:** iniciar entrevista SDD para `002-persistence-api`; redactar `spec.md` borrador solo tras resolver ambigüedades. No planificar ni implementar hasta aprobación explícita de la spec.
+- **Spec activa:** Spec 002 aprobada el 2026-12-29 (`specs/002-persistence-api/spec.md`). Decisiones: API + CLI, CRUD de ofertas en ambas interfaces, migración automática de datos anteriores y evaluación recalculada sin historial.
+- **Fase actual:** generar plan técnico y tareas TDD; no escribir código hasta aprobar ambos documentos.
 
 ## Decisiones aprobadas (2026-12-28)
 
@@ -103,4 +104,5 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - 2026-12-29 — Spec 001 cerrada: T1–T8 completadas; evaluador determinista, CLI mínima y 23 tests en verde con `python -m pytest`; validación RF documentada en `spec.md` (observaciones: extracción por regex no implementada, desglose de motivos/carencias pendiente y cobertura numérica sin medir).
 - 2026-12-29 — Cambio T9 (RF-04): añadido `desglosar_puntuacion` con `reasons` (puntos por bloque) y `gaps` (carencias); `offer evaluate` los muestra; 27 tests en verde con `python -m pytest`.
 - 2026-12-29 — Revalidación final T7/T8 y cierre de Spec 001: 27/27 tests en verde con `python -m pytest`; CLI real como subproceso 13/13 PASS (imports, rutas, UTF-8/acentos, códigos de salida, re-evaluación y desglose RF-04).
-- 2026-12-29 — Cierre T10/T11 de Spec 001: RF-07 a RF-11 implementadas; defaults opcionales verificados como `None`/listas vacías (incluido `educacion_obligatoria=None` sin flag); una advertencia de calidad sin duplicados; 42 tests pasan y subproceso real comprueba UTF-8, oferta remota y oferta insuficiente. Se inicia entrevista SDD para Spec 002; aún no hay spec aprobada ni código.
+- 2026-12-29 — Cierre T10/T11 de Spec 001: RF-07 a RF-11 implementadas; defaults opcionales verificados como `None`/listas vacías (incluido `educacion_obligatoria=None` sin flag); una advertencia de calidad sin duplicados; 42 tests pasan y subproceso real comprueba UTF-8, oferta remota y oferta insuficiente.
+- 2026-12-29 — Spec 002 aprobada en borrador funcional: API y CLI coexistentes, CRUD de ofertas en ambas, migración automática e idempotente de datos JSON y evaluación recalculada sin historial. El plan técnico y las tareas están pendientes de aprobación antes de implementar.
