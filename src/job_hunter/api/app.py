@@ -17,6 +17,7 @@ from job_hunter.services.evaluation import (
     OfferRequiredError,
     ProfileRequiredError,
 )
+from job_hunter.services.ingestion import IngestionService
 
 LOCAL_BIND_HOST = "127.0.0.1"
 
@@ -57,6 +58,11 @@ class EvaluationResponse(BaseModel):
     gaps: list[str]
     manual_review_priority: bool
     warnings: list[str]
+
+
+class IngestionRequest(BaseModel):
+    text: str = Field(min_length=1)
+    url: Optional[str] = None
 
 
 def _profile(payload: ProfilePayload) -> Profile:
@@ -201,6 +207,42 @@ def create_app(database: str | Path) -> FastAPI:
         if offer is None:
             raise HTTPException(status_code=404, detail="Oferta no encontrada")
         offer_repository.delete(offer_id)
+
+    ingestion_service = IngestionService(offer_repository)
+
+    @app.post("/offers/preview")
+    def preview_offer(payload: IngestionRequest):
+        result = ingestion_service.preview(payload.text, payload.url)
+        parsed = result.parsed
+        return {
+            "persisted": False,
+            "parsed": {
+                "title": parsed.title,
+                "company": parsed.company,
+                "work_modality": parsed.work_modality,
+                "country": parsed.country,
+                "salary_min": parsed.salary_min,
+                "salary_max": parsed.salary_max,
+                "salary_currency": parsed.salary_currency,
+                "technologies": list(parsed.technologies),
+                "language": parsed.language,
+                "language_level": parsed.language_level,
+                "experience_months": parsed.experience_months,
+                "education_required": parsed.education_required,
+                "unknown_fields": list(parsed.unknown_fields),
+                "warnings": list(parsed.warnings),
+                "source_text": parsed.source_text,
+                "sufficient_for_evaluation": parsed.sufficient_for_evaluation,
+            },
+        }
+
+    @app.post("/offers/import", status_code=201)
+    def import_offer(payload: IngestionRequest):
+        result = ingestion_service.import_save(payload.text, payload.url)
+        return {
+            "persisted": result.persisted,
+            "offer": _offer_payload(result.offer),
+        }
 
     evaluation_service = EvaluationService(profile_repository, offer_repository)
 

@@ -16,6 +16,7 @@ from job_hunter.services.evaluation import (
     EvaluationService,
     ProfileRequiredError,
 )
+from job_hunter.services.ingestion import IngestionService
 
 
 def _print_json(value) -> None:
@@ -127,7 +128,59 @@ def build_parser() -> argparse.ArgumentParser:
     offer_evaluate = offer_sub.add_parser("evaluate")
     offer_evaluate.add_argument("offer_id")
 
+    ingest_preview = offer_sub.add_parser("ingest-preview")
+    ingest_preview.add_argument("--text")
+    ingest_preview.add_argument("--text-file", type=Path)
+    ingest_preview.add_argument("--url")
+
+    ingest_save = offer_sub.add_parser("ingest-save")
+    ingest_save.add_argument("--text")
+    ingest_save.add_argument("--text-file", type=Path)
+    ingest_save.add_argument("--url")
+
     return parser
+
+
+def _resolve_ingestion_text(args) -> str | None:
+    if args.text and args.text_file:
+        print("Usa --text o --text-file, no ambos.", file=sys.stderr)
+        return None
+    if args.text:
+        text = args.text
+    elif args.text_file:
+        try:
+            text = args.text_file.read_text(encoding="utf-8")
+        except OSError as exc:
+            print(f"No se pudo leer el archivo de texto: {exc}", file=sys.stderr)
+            return None
+    else:
+        print("Falta el texto (--text o --text-file).", file=sys.stderr)
+        return None
+    if not text.strip():
+        print("El texto no puede estar vacío.", file=sys.stderr)
+        return None
+    return text
+
+
+def _parsed_payload(parsed) -> dict:
+    return {
+        "title": parsed.title,
+        "company": parsed.company,
+        "work_modality": parsed.work_modality,
+        "country": parsed.country,
+        "salary_min": parsed.salary_min,
+        "salary_max": parsed.salary_max,
+        "salary_currency": parsed.salary_currency,
+        "technologies": list(parsed.technologies),
+        "language": parsed.language,
+        "language_level": parsed.language_level,
+        "experience_months": parsed.experience_months,
+        "education_required": parsed.education_required,
+        "unknown_fields": list(parsed.unknown_fields),
+        "warnings": list(parsed.warnings),
+        "source_text": parsed.source_text,
+        "sufficient_for_evaluation": parsed.sufficient_for_evaluation,
+    }
 
 
 def main(argv: Optional[list[str]] = None) -> int:
@@ -210,6 +263,25 @@ def main(argv: Optional[list[str]] = None) -> int:
                 return 1
             offer_repository.delete(args.offer_id)
             print("Oferta eliminada.")
+            return 0
+
+        if args.offer_command in {"ingest-preview", "ingest-save"}:
+            text = _resolve_ingestion_text(args)
+            if text is None:
+                return 1
+            service = IngestionService(offer_repository)
+            if args.offer_command == "ingest-preview":
+                result = service.preview(text, args.url)
+                _print_json({
+                    "persisted": False,
+                    "parsed": _parsed_payload(result.parsed),
+                })
+                return 0
+            result = service.import_save(text, args.url)
+            _print_json({
+                "persisted": result.persisted,
+                "offer": _offer_payload(result.offer),
+            })
             return 0
 
         if args.offer_command == "evaluate":

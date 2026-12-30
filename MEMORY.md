@@ -27,7 +27,7 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - **Specs:** `specs/001-perfil-evaluacion-manual/spec.md` aprobada el 2026-12-29 y actualizada a estado `implementada`; incluye mapeo RF → test y observaciones de validación.
 - **Código:** `evaluator.py` y `cli.py` implementados; suite de Spec 001 con 42 tests en verde; `desglosar_puntuacion` devuelve `reasons` y `gaps`; RF-07 a RF-11 cerradas. Campos opcionales ausentes permanecen en `None` o lista vacía, y `educacion_obligatoria` solo es `true` con flag explícito.
 - **Spec activa:** Spec 002 aprobada el 2026-12-29 (`specs/002-persistence-api/spec.md`). Decisiones: API + CLI, CRUD de ofertas en ambas interfaces, migración automática de datos anteriores y evaluación recalculada sin historial.
-- **Fase actual:** Spec 003 aprobada el 2026-12-30. T1, T2, T3 y T4 completadas; T5 pendiente. T4 extrajo modalidad y país solo desde evidencia explícita.
+- **Fase actual:** Spec 003 aprobada el 2026-12-30 y completada T1–T14. La ingestión determinista incluye parsing, preview/import, API, CLI y validación de aislamiento de scoring sin historial.
 
 ## Decisiones aprobadas (2026-12-28)
 
@@ -109,4 +109,6 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - 2026-12-30 — Spec 003 iniciada: T1 completada con contratos puros inmutables de parsing (`ParsedOffer`, `PreviewResult`); suite final `85 passed`.
 - 2026-12-30 — T2 completada: normalización determinista de texto, rechazo de HTML activo y tratamiento de prompt injection como datos; suite final `89 passed`.
 - 2026-12-30 — T3 completada: extracción explícita de título y empresa por etiquetas reconocidas, sin inferencias; suite final `92 passed`.
-- 2026-12-30 — T4 completada: extracción determinista de remote/hybrid/onsite y país/código explícito; suite final `96 passed`. T5 pendiente.
+- 2026-12-30 — T4 completada: extracción determinista de remote/hybrid/onsite y país/código explícito; suite final `96 passed`.
+- 2026-12-30 — T5 completada: extracción de salario/rango/moneda sin conversión ni inferencia de periodo; suite final `100 passed`.
+- 2026-12-30 — T6–T14 completadas: catálogo de skills, idioma/experiencia, formación, parser integrado, preview/import, API, CLI, aislamiento de scoring y validación final; suite final `119 passed`.
