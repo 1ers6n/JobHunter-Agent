@@ -27,7 +27,7 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - **Specs:** `specs/001-perfil-evaluacion-manual/spec.md` aprobada el 2026-12-29 y actualizada a estado `implementada`; incluye mapeo RF → test y observaciones de validación.
 - **Código:** `evaluator.py` y `cli.py` implementados; suite de Spec 001 con 42 tests en verde; `desglosar_puntuacion` devuelve `reasons` y `gaps`; RF-07 a RF-11 cerradas. Campos opcionales ausentes permanecen en `None` o lista vacía, y `educacion_obligatoria` solo es `true` con flag explícito.
 - **Spec activa:** Spec 002 aprobada el 2026-12-29 (`specs/002-persistence-api/spec.md`). Decisiones: API + CLI, CRUD de ofertas en ambas interfaces, migración automática de datos anteriores y evaluación recalculada sin historial.
-- **Fase actual:** Spec 003 aprobada el 2026-12-30 y completada T1–T14. La ingestión determinista incluye parsing, preview/import, API, CLI y validación de aislamiento de scoring sin historial.
+- **Fase actual:** Spec 004 implementada y validada (T1–T12 completadas). Suite final `139 passed`; Edge E2E 58/58; verificación 375 px documentada; sin cambios en dominio, servicios, infraestructura ni esquema SQLite.
 
 ## Decisiones aprobadas (2026-12-28)
 
@@ -112,3 +112,15 @@ Memoria independiente de JobHunter Agent. No contiene secretos ni credenciales. 
 - 2026-12-30 — T4 completada: extracción determinista de remote/hybrid/onsite y país/código explícito; suite final `96 passed`.
 - 2026-12-30 — T5 completada: extracción de salario/rango/moneda sin conversión ni inferencia de periodo; suite final `100 passed`.
 - 2026-12-30 — T6–T14 completadas: catálogo de skills, idioma/experiencia, formación, parser integrado, preview/import, API, CLI, aislamiento de scoring y validación final; suite final `119 passed`.
+- 2026-12-30 — Spec 004 T1 completada: ruta `/`, activos locales CSS/JS y conservación de `/docs` `/redoc`; suite final `121 passed`.
+- 2026-12-30 — Spec 004 T2 completada: formulario de perfil editable con GET/PUT `/profile` y conservación de datos ante errores; suite final `123 passed`.
+- 2026-12-30 — Spec 004 T3 completada: preview con `/offers/preview`, render de campos/unknown/warnings, errores 4xx/5xx claros y sin persistencia; suite final `125 passed`.
+- 2026-12-30 — Spec 004 T4 completada: confirmación de importación, detección de duplicado, errores 4xx/5xx y recarga del listado; suite final `127 passed`.
+- 2026-12-30 — Spec 004 T5 completada: listado, detalle y separación texto original/campos inferidos con errores 4xx/5xx; suite final `129 passed`.
+- 2026-12-30 — Spec 004 T6 completada: borrado confirmado de la oferta seleccionada y actualización del listado; suite final `131 passed`.
+- 2026-12-30 — Spec 004 T7 completada: evaluación real con incompatibilidad/score/motivos, error sin perfil visible y sin historial; suite final `133 passed`.
+- 2026-12-30 — Spec 004 T8 completada: cinco bloques de desglose, carencias, advertencias y prioridad de revisión manual; suite final `135 passed`; Edge E2E 58/58 incluyendo 375 px.
+- 2026-12-30 — Spec 004 T9 completada: estado de carga de ofertas, accesibilidad básica y renderizado seguro verificados; suite final `136 passed`.
+- 2026-12-30 — Spec 004 T10 completada: offline, responsive 375 px y verificación manual documentada; suite final `137 passed`; Edge E2E 58/58.
+- 2026-12-30 — Spec 004 T11 completada: test de integración completo con perfil, preview/import, listado, evaluación y borrado sobre SQLite temporal; suite final `139 passed`.
+- 2026-12-30 — Spec 004 T12 completada: validación final con `139 passed`, `node --check` y `git diff --check` correctos, host `127.0.0.1`, `/docs`, `/redoc` y `/openapi.json` operativos, CLI cubierta por la suite; Spec 004 marcada como implementada.

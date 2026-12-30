@@ -2,7 +2,7 @@
 
 JobHunter Agent es un proyecto local-first y monousuario para ayudar a perfiles junior de desarrollo de software a capturar, organizar y evaluar ofertas de empleo remoto.
 
-El proyecto implementa hasta la Spec 002 un núcleo modular con persistencia SQLite, API local FastAPI y CLI mínima. Las reglas de evaluación provienen de la Spec 001 y no cambian en esta versión.
+El proyecto implementa hasta la Spec 004 un núcleo modular con persistencia SQLite, API local FastAPI, CLI mínima y dashboard web local vanilla (HTML/CSS/JS sin frameworks ni CDN). Las reglas de evaluación provienen de la Spec 001 y no cambian.
 
 ## Estado del proyecto
 
@@ -32,6 +32,29 @@ Implementada y validada mediante las tareas T1–T15:
 - Datos fuera del repositorio por defecto.
 - API configurada para escuchar únicamente en `127.0.0.1`.
 
+### Spec 003 — Ingesta de ofertas
+
+Implementada y validada mediante las tareas T1–T14:
+
+- Vista previa determinista de texto plano (`POST /offers/preview`) sin persistencia.
+- Extracción de campos, `unknown`, advertencias y suficiencia para evaluar.
+- Importación confirmada (`POST /offers/import`) con detección de duplicados por URL.
+- Comandos CLI `offer ingest-preview` y `offer ingest-save`.
+- Sin automatización de LinkedIn ni captura desde URL/scraping.
+
+### Spec 004 — Dashboard web local
+
+Implementada y validada mediante las tareas T1–T12:
+
+- Dashboard servido por FastAPI en `GET /`, con `/docs`, `/redoc` y `/openapi.json` operativos.
+- HTML, CSS y JavaScript vanilla locales en `/static/`; sin CDN, fuentes remotas, `localStorage` ni JavaScript remoto.
+- Formulario de perfil (`GET`/`PUT /profile`) que conserva lo introducido ante errores.
+- Ingesta con vista previa, campos `unknown`, advertencias y confirmación explícita de importación.
+- Listado, detalle separado en texto original/campos inferidos y borrado con confirmación visible.
+- Evaluación en tiempo real con recomendación, incompatibilidad, `score`, desglose 40/20/20/10/10, carencias, advertencias y prioridad de revisión manual, sin historial.
+- Errores HTTP 4xx/5xx visibles con código y detalle, sin perder datos introducidos.
+- Diseño responsive verificado a 375 px y verificación manual documentada en `specs/004-local-dashboard/verification.md`.
+
 ## Arquitectura
 
 ```text
@@ -40,7 +63,7 @@ src/job_hunter/
 ├── ports/             # Contratos de repositorio
 ├── services/          # Casos de uso de perfil, ofertas y evaluación
 ├── infrastructure/    # SQLite, SQLAlchemy, JSON legado y configuración local
-├── api/               # FastAPI y esquemas Pydantic
+├── api/               # FastAPI, esquemas Pydantic y dashboard estático (static/)
 └── cli/               # CLI mínima basada en argparse
 
 tests/                 # Pruebas unitarias, infraestructura, API y CLI
@@ -93,10 +116,10 @@ python -m pytest -q
 Resultado de validación actual:
 
 ```text
-82 passed
+139 passed, 1 warning
 ```
 
-Las pruebas no necesitan credenciales ni red. Los repositorios SQLite se prueban con archivos temporales o motores en memoria.
+Las pruebas no necesitan credenciales ni red. Los repositorios SQLite se prueban con archivos temporales o motores en memoria. El dashboard incluye tests de HTML/CSS/JS servido, contratos API, integración y verificación manual en navegador local documentada en `specs/004-local-dashboard/verification.md`.
 
 ## Persistencia local
 
@@ -130,6 +153,12 @@ No se debe desplegar públicamente sin autenticación y HTTPS.
 
 ### Endpoints disponibles
 
+Dashboard y documentación:
+
+- `GET /` — dashboard web local.
+- `GET /static/styles.css` y `GET /static/app.js` — activos locales.
+- `GET /docs`, `GET /redoc` y `GET /openapi.json`.
+
 Perfil:
 
 - `PUT /profile`
@@ -145,7 +174,14 @@ Ofertas:
 - `DELETE /offers/{offer_id}`
 - `POST /offers/{offer_id}/evaluate`
 
+Ingesta:
+
+- `POST /offers/preview` — vista previa sin persistencia.
+- `POST /offers/import` — importación confirmada con detección de duplicados.
+
 La evaluación recalcula el resultado con el perfil y la oferta vigentes. No crea historial de evaluaciones.
+
+El dashboard se sirve desde la misma aplicación FastAPI creada con `create_app`; no necesita un servidor frontend adicional. El bind declarado permanece en `127.0.0.1`.
 
 ## CLI
 
@@ -163,6 +199,8 @@ offer get <id>
 offer update <id> --text <texto>
 offer delete <id>
 offer evaluate <id>
+offer ingest-preview --text <texto> [--url <url>]
+offer ingest-save --text <texto> [--url <url>]
 ```
 
 Ejemplo:
@@ -193,6 +231,7 @@ La migración:
 - No se almacenan contraseñas de portales de empleo.
 - Los datos personales permanecen fuera del repositorio por defecto.
 - La API escucha únicamente en loopback.
+- El dashboard no usa CDN, activos remotos, `localStorage` ni `innerHTML` con datos de API.
 - Las descripciones externas se consideran datos no confiables.
 - No se implementa envío automático de candidaturas.
 
@@ -203,16 +242,18 @@ Las decisiones y requisitos viven en:
 - `docs/constitution.md`
 - `specs/001-perfil-evaluacion-manual/`
 - `specs/002-persistence-api/`
+- `specs/003-offer-ingestion/`
+- `specs/004-local-dashboard/`
 
 La implementación sigue tareas pequeñas con pruebas primero. El estado de cada tarea está registrado en `tasks.md`.
 
 ## Limitaciones actuales
 
 - No existen conectores externos de empleo ni scheduling.
-- No hay frontend React.
+- No hay frontend React; el dashboard es HTML/CSS/JS vanilla local.
 - No hay historial persistido de evaluaciones.
 - No hay publicación pública ni autenticación remota.
-- No se mide todavía la cobertura con herramientas dedicadas en T15.
+- El dashboard no automatiza LinkedIn, no captura desde URL ni envía candidaturas.
 - La suite puede mostrar una advertencia de deprecación de `TestClient` procedente de FastAPI/Starlette y HTTPX.
 
 ## Repositorio

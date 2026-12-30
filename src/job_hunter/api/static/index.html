@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobHunter Agent</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">JobHunter Agent</p>
+        <h1>Ofertas locales</h1>
+      </div>
+      <nav aria-label="Documentación">
+        <a href="/docs">Swagger</a>
+        <a href="/redoc">ReDoc</a>
+      </nav>
+    </header>
+
+    <section class="workspace" aria-label="Panel principal">
+      <article class="panel">
+        <h2>Perfil</h2>
+        <form id="profile-form">
+          <div class="field-grid">
+            <div>
+              <label for="profile-country">País de residencia</label>
+              <input id="profile-country" name="country_of_residence" type="text" autocomplete="country">
+            </div>
+            <div>
+              <label for="profile-eligible-countries">Países contratables (coma)</label>
+              <input id="profile-eligible-countries" name="eligible_hiring_countries" type="text">
+            </div>
+            <div>
+              <label for="profile-modalities">Modalidades (coma)</label>
+              <input id="profile-modalities" name="work_modalities" type="text">
+            </div>
+            <div>
+              <label for="profile-roles">Roles objetivo (coma)</label>
+              <input id="profile-roles" name="target_roles" type="text">
+            </div>
+            <div>
+              <label for="profile-seniority">Seniority objetivo (coma)</label>
+              <input id="profile-seniority" name="target_seniority" type="text">
+            </div>
+            <div>
+              <label for="profile-schedules">Jornadas objetivo (coma)</label>
+              <input id="profile-schedules" name="target_schedules" type="text">
+            </div>
+            <div>
+              <label for="profile-experience">Experiencia comercial (meses)</label>
+              <input id="profile-experience" name="commercial_experience_months" type="number" min="0" step="1" value="0">
+            </div>
+          </div>
+          <label for="profile-skills">Skills (una por línea)</label>
+          <textarea id="profile-skills" name="skills" rows="3"></textarea>
+          <label for="profile-languages">Idiomas (uno por línea, formato Idioma:Nivel)</label>
+          <textarea id="profile-languages" name="languages" rows="3"></textarea>
+          <label for="profile-education">Formación (lista JSON)</label>
+          <textarea id="profile-education" name="education" rows="3" placeholder="[]"></textarea>
+          <label for="profile-projects">Proyectos (lista JSON)</label>
+          <textarea id="profile-projects" name="projects" rows="3" placeholder="[]"></textarea>
+          <button id="save-profile" type="submit">Guardar perfil</button>
+        </form>
+        <div id="profile-status" role="status" aria-live="polite">Perfil no cargado.</div>
+      </article>
+
+      <article class="panel">
+        <h2>Ingesta</h2>
+        <label for="offer-url">URL de la oferta (opcional)</label>
+        <input id="offer-url" type="url" placeholder="https://…">
+        <label for="offer-text">Texto de la oferta</label>
+        <textarea id="offer-text" rows="8" placeholder="Pega aquí el texto de una oferta"></textarea>
+        <button id="preview-offer" type="button">Previsualizar</button>
+        <p class="hint">La vista previa no guarda la oferta. Confirma después para importarla.</p>
+        <div id="preview-result" role="status" aria-live="polite"></div>
+        <button id="import-offer" type="button" disabled>Confirmar importación</button>
+        <div id="import-status" role="status" aria-live="polite"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Ofertas</h2>
+        <div id="offers-status" role="status" aria-live="polite">Sin cargar.</div>
+        <ul id="offers-list" class="offers-list"></ul>
+        <div id="offer-detail" role="region" aria-label="Detalle de oferta" aria-live="polite">
+          Selecciona una oferta para ver el detalle.
+        </div>
+        <button id="request-delete-offer" type="button" disabled>Borrar oferta seleccionada</button>
+        <div id="delete-confirm" hidden>
+          <p id="delete-confirm-text"></p>
+          <button id="confirm-delete-offer" type="button">Confirmar borrado</button>
+          <button id="cancel-delete-offer" type="button" class="secondary">Cancelar</button>
+        </div>
+        <div id="offer-action-status" role="status" aria-live="polite"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Evaluación</h2>
+        <button id="evaluate-offer" type="button" disabled>Evaluar oferta seleccionada</button>
+        <div id="evaluation-result" role="status" aria-live="polite">Selecciona una oferta.</div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

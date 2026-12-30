@@ -3,6 +3,8 @@ from pathlib import Path
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException, status
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, HttpUrl
 
 from job_hunter.domain.offer import Offer
@@ -147,6 +149,13 @@ def create_app(database: str | Path) -> FastAPI:
     offer_repository = SqlAlchemyOfferRepository(engine)
 
     app = FastAPI(title="JobHunter Agent", docs_url="/docs", redoc_url="/redoc")
+
+    static_dir = Path(__file__).resolve().parent / "static"
+    app.mount("/static", StaticFiles(directory=static_dir), name="static")
+
+    @app.get("/")
+    def dashboard():
+        return FileResponse(static_dir / "index.html", media_type="text/html")
 
     @app.put("/profile")
     def save_profile(payload: ProfilePayload):
